@@ -160,6 +160,40 @@ def extract_keywords(text: str, limit: int = 10) -> list[str]:
     return [word for word, _ in Counter(words).most_common(limit)]
 
 
+def analyse_text(text: str) -> str:
+    """Calculate basic stats for a text document."""
+
+    logger.info("Running analyse_text tool")
+
+    words = re.findall(r"\b\w+\b", text)
+
+    sentences = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", text.strip())
+        if sentence.strip()
+    ]
+
+    word_count = len(words)
+    sentence_count = len(sentences)
+    character_count = len(text)
+
+    average_words = (
+        round(word_count / sentence_count, 2)
+        if sentence_count
+        else 0.0
+    )
+
+    keywords = extract_keywords(text, limit=5)
+
+    return (
+        "Text Analysis:\n"
+        f"- Words: {word_count}\n"
+        f"- Sentences: {sentence_count}\n"
+        f"- Characters: {character_count}\n"
+        f"- Average words per sentence: {average_words}\n"
+        f"- Keywords: {', '.join(keywords)}"
+    )
+
 
 def bulletify(text: str) -> str:
     """Converts sentences into uniform bullet points."""

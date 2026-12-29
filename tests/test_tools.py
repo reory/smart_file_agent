@@ -1,4 +1,4 @@
-from smart_file_agent.agent.tools import bulletify, summarise_text
+from smart_file_agent.agent.tools import analyse_text, bulletify, summarise_text
 
 
 def test_summarise_text_basic():
@@ -60,3 +60,16 @@ def test_summarise_preserves_wrapped_sentences():
         "automation, data analysis, and software development."
         in result
     )
+
+
+def test_analyse_text():
+    """Verify basic text statistics."""
+
+    text = "Python is useful. Python is powerful."
+
+    result = analyse_text(text)
+
+    assert "Words: 6" in result
+    assert "Sentences: 2" in result
+    assert "Characters: 37" in result
+    assert "Average words per sentence: 3.0" in result

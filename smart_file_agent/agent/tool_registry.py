@@ -1,12 +1,13 @@
 from collections.abc import Callable
 
-from .tools import bulletify, summarise_text
+from .tools import analyse_text, bulletify, summarise_text
 
 Tool = Callable[[str], str]
 
 TOOL_REGISTRY: dict[str, Tool] = {
     "summarise": summarise_text,
     "bulletify": bulletify,
+    "analyse_text": analyse_text,
 }
 
 def execute_tool(name: str, text: str) -> str:

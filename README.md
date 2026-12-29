@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 
 A tiny, educational demonstration of an agentic AI pipeline built entirely in Python.
-No LLMs. No APIs. No cloud services.
+No LLMs. No extrnal AI APIs. No cloud services.
 Just a simple, transparent implementation of how agent-style systems work under the hood.
 
 ---
@@ -23,7 +23,7 @@ Just a simple, transparent implementation of how agent-style systems work under 
 - [Installation](#-installation)
 - [Running the Agent](#️-running-the-agent)
 - [Supported Prompts](#-supported-prompts)
-- [How It Works](#-how-it-works)
+- [How It Works](#️-how-it-works)
 - [Example Output](#-example-output)
 - [Testing](#-testing)
 - [Roadmap Features](#️-roadmap-features)
@@ -95,6 +95,7 @@ Current processing modes:
 
 - Standard summary
 - Bullet-point summary
+- Text analysis
 
 ---
 
@@ -108,7 +109,7 @@ Smart File Agent v2 architecture showing the complete processing pipeline from f
 
 ## 📁 Project Structure
 
-```text
+```plaintext
 smart_file_agent/
 ├── smart_file_agent/
 │   ├── __init__.py
@@ -118,8 +119,10 @@ smart_file_agent/
 │       ├── agent_core.py
 │       ├── ingestion.py
 │       ├── logging_config.py
+│       ├── memory.py
 │       ├── output.py
 │       ├── processing.py
+│       ├── tool_registry.py
 │       └── tools.py
 │
 ├── tests/
@@ -127,8 +130,10 @@ smart_file_agent/
 │   ├── test_ingestion.py
 │   ├── test_logging_config.py
 │   ├── test_main.py
+│   ├── test_memory.py
 │   ├── test_output.py
 │   ├── test_processing.py
+│   ├── test_tool_registry.py
 │   ├── test_tools.py
 │   └── test_tools_hypothesis.py
 │
@@ -175,15 +180,30 @@ What would you like to do?
 Example:
 
 ```text
-Enter file path: notes.txt
+Enter file path: test_document.txt
 What would you like to do? bulletify
+```
+
+### Using Your Own Documents
+
+Smart File Agent allows users to process their own local
+UTF-8 text documents.
+
+When prompted, enter the path to a document on your computer.
+
+Example:
+
+```text
+Enter file path: path/to/your/document.txt
+What would you like to do? summarise this
 ```
 
 ---
 
 ## 💬 Supported Prompts
 
-The agent currently supports natural-language requests such as:
+The agent currently supports natural-language requests such as
+The request analyser determines which execution mode should be used.
 
 ### Summaries
 
@@ -221,7 +241,34 @@ turn this into bullets
 bullet summary please
 ```
 
-The request analyser determines which execution mode should be used.
+### 📊 Text Analysis
+
+Analyse a document using Python's built-in text-processing
+capabilities.
+
+```text
+analyse this
+```
+
+```text
+analyse this document
+```
+
+```text
+analyze this file
+```
+
+```text
+analyse the text
+```
+
+The agent returns:
+
+- Word count
+- Sentence count
+- Character count
+- Average words per sentence
+- Five frequently occurring keywords
 
 ---
 
@@ -237,6 +284,16 @@ capabilities to be added without modifying the agent's
 execution logic.
 
 The registry uses only Python's standard library.
+
+### 📊 Text Analysis
+
+The agent provides rule-based document analysis using
+Python's standard library.
+
+It calculates word counts, approximate sentence counts, character counts, average words per sentence, and frequently occurring keywords.
+
+Sentence counts are approximate and depend on punctuation
+and document formatting.
 
 ### 📥 Ingestion Layer
 
@@ -269,8 +326,10 @@ Responsibilities:
 
 Current tools:
 
-- `summarise_text()`
-- `bulletify()`
+- `summarise_text()` - Generates heuristic summaries.
+- `bulletify()` - Converts summaries into bullet points.
+- `extract_keywords()` - Extracts frequently occurring keywords.
+- `analyse_text()` - Calculates document statistics.
 
 These tools perform the actual transformations on the input content.
 
@@ -364,9 +423,10 @@ uv run pytest --cov=smart_file_agent
 - [x] Property-based testing with Hypothesis
 - [x] Memory system
 - [x] Tool registry
-- [ ] Lightweight HTTP API (Python standard library)
-- [ ] Additional text-processing tools
+- [x] Additional text-processing tools
 - [ ] Export formats beyond Markdown
+- [ ] Word document ingestion (.docx) using Python's standard library
+- [ ] Lightweight HTTP API (Python standard library)
 
 ---
 

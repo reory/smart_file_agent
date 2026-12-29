@@ -37,3 +37,9 @@ def test_unknown_tool_raises_error():
     """Verify that unknown tools are rejected."""
     with pytest.raises(ValueError, match="Unknown tool"):
         execute_tool("nonexistent_tool", "Some text")
+
+
+def test_registry_contains_analyse_text():
+    """Verify that the text analysis tool is registered."""
+
+    assert "analyse_text" in TOOL_REGISTRY

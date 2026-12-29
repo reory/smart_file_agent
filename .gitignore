@@ -32,10 +32,10 @@ Thumbs.db
 htmlcov
 
 # Personal notes
-*.txt
 notes/
 scratch/
 temp_script.py
+test_document.txt
 
 .coverage
 htmlcov/
