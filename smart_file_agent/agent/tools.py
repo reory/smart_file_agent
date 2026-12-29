@@ -56,9 +56,15 @@ def summarise_text(text: str) -> str:
     # Remove common horizontal rules
     text = text.replace("---", " ")
 
-    # Split into sentences intelligently (handles periods, question marks, and newlines)
-    # This keeps messy structural trees from being treated as one giant sentence
-    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+|\n+', text) if s.strip()]
+    # Normalise whitespace and wrapped lines
+    text = re.sub(r"\s+", " ", text).strip()
+
+    # Split text into complete sentences
+    sentences = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", text)
+        if sentence.strip()
+    ]
 
     # Filter out weak README-style fragments
     filtered_sentences = []
@@ -103,7 +109,11 @@ def summarise_text(text: str) -> str:
         sentence_scores[sentence] = score / (len(sentence_words) + 1)
         
     # Extract the top scoring sentences
-    sorted_sentences = sorted(sentence_scores, key=sentence_scores.get, reverse=True)
+    sorted_sentences = sorted(
+        sentence_scores, 
+        key=lambda sentence: sentence_scores[sentence], 
+        reverse=True,
+    )
     
     # Prefer the first substantial sentence in the document
     opening_idea = "No summary sentence found."

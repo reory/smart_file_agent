@@ -7,7 +7,8 @@ from datetime import UTC, datetime
 from .ingestion import extract_metadata, load_file
 from .memory import MemoryState
 from .processing import analyse_request, plan_steps
-from .tools import bulletify, extract_keywords, summarise_text
+from .tool_registry import execute_tool
+from .tools import extract_keywords
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +23,7 @@ def run_agent(file_path: str, user_prompt: str) -> dict:
 
     # Ingest
     text, actual_path = load_file(file_path)
-    metadata = extract_metadata(actual_path)
+    metadata = extract_metadata(str(actual_path))
     memory = MemoryState()
     logger.info("File loaded successfully")
     
@@ -47,15 +48,12 @@ def run_agent(file_path: str, user_prompt: str) -> dict:
             result = output
             thought = "extract_text is a planning step; ingestion already provided the text"
 
-        elif step == "summarise":
-            result = summarise_text(output)
-            thought = f"Mode '{mode}' requires summarising the text"
-        
-        elif step == "bulletify":
-            result = bulletify(output)
-            thought = f"Mode '{mode}' requires bulletifying the summary"
+        else:
+            result = execute_tool(step, output)
+            thought = f"Mode '{mode}' requires executing '{step}'"
 
         end_time = time.perf_counter()
+        
         duration_ms = round((end_time - start_time) * 1000, 3)
 
         trace.append({

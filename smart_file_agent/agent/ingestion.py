@@ -5,7 +5,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-def load_file(path: str) -> str:
+def load_file(path: str) -> tuple[str, Path]:
     """Read file content with interactive fuzzy matching fallback for missing files."""
 
     logger.info(f"Reading file {path}")

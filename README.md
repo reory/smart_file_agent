@@ -1,4 +1,6 @@
 # 🗄️ Smart File Agent
+
+![Python Version](https://img.shields.io/badge/python-3.12-blue)
 ![Last Commit](https://img.shields.io/github/last-commit/reory/smart_file_agent?cacheSeconds=60)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/smart_file_agent?cacheSeconds=60)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -225,6 +227,17 @@ The request analyser determines which execution mode should be used.
 
 ## ⚙️ How It Works
 
+### 🔧 Tool Registry
+
+The agent uses a lightweight Python dictionary to register
+and execute text-processing tools.
+
+Tools are selected dynamically by name, allowing new
+capabilities to be added without modifying the agent's
+execution logic.
+
+The registry uses only Python's standard library.
+
 ### 📥 Ingestion Layer
 
 **ingestion.py**
@@ -350,8 +363,8 @@ uv run pytest --cov=smart_file_agent
 - [x] Structured markdown output
 - [x] Property-based testing with Hypothesis
 - [x] Memory system
-- [ ] Tool registry
-- [ ] FastAPI interface
+- [x] Tool registry
+- [ ] Lightweight HTTP API (Python standard library)
 - [ ] Additional text-processing tools
 - [ ] Export formats beyond Markdown
 
