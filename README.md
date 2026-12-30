@@ -9,7 +9,9 @@
 
 A tiny, educational demonstration of an agentic AI pipeline built entirely in Python.
 No LLMs. No extrnal AI APIs. No cloud services.
-Just a simple, transparent implementation of how agent-style systems work under the hood.
+
+Smart File Agent v3.0 supports both terminal Markdown output
+and standalone HTML reports, generated entirely using Python's standard library.
 
 ---
 
@@ -22,6 +24,7 @@ Just a simple, transparent implementation of how agent-style systems work under 
 - [Project Structure](#-project-structure)
 - [Installation](#-installation)
 - [Running the Agent](#️-running-the-agent)
+- [HTML Reports](#-html-reports)
 - [Supported Prompts](#-supported-prompts)
 - [How It Works](#️-how-it-works)
 - [Example Output](#-example-output)
@@ -200,6 +203,90 @@ What would you like to do? summarise this
 
 ---
 
+## 🌐 HTML Reports
+
+Smart File Agent v3.0 allows users to choose how they want to
+view their document-processing results.
+
+Two output formats are available:
+
+1. **Terminal (Markdown)** - Displays results directly in the terminal.
+2. **HTML Report** - Generates a standalone HTML document and opens
+   it automatically in the default web browser.
+
+### Choosing an Output Format
+
+Run the application:
+
+```bash
+uv run python -m smart_file_agent.main
+```
+
+Enter a document path and processing request.
+
+After processing, the agent displays:
+
+```text
+Choose output format:
+1. Terminal (Markdown)
+2. HTML Report
+Enter your choice (1/2, default: 1):
+```
+
+Press **Enter** or select `1` to display the original terminal output.
+
+Select `2` to generate and open an HTML report.
+
+### HTML Report Features
+
+Each HTML report includes:
+
+- 🤖 A friendly robot mascot
+- 📄 Document filename and processing mode
+- 📝 Formatted summaries, bullet points, or text analysis
+- 🧠 Expandable reasoning traces
+- ⏱️ Tool execution timings
+- 🎨 Responsive styling
+- 🌙 Automatic light and dark modes
+- 🔒 Escaped document content for safer HTML rendering
+
+### Report File Naming
+
+HTML reports are saved locally in the directory where the
+application is executed.
+
+Filenames include the original document name and processing mode.
+
+For example:
+
+```text
+test_document_standard_summary_report.html
+test_document_bullet_summary_report.html
+test_document_text_analysis_report.html
+```
+
+If a report already exists, the agent adds a numerical suffix:
+
+```text
+test_document_bullet_summary_report_1.html
+test_document_bullet_summary_report_2.html
+```
+
+This preserves previously generated reports during normal
+sequential use.
+
+### Pure Python Implementation
+
+HTML reports are generated using Python's standard library.
+
+No external web frameworks, CSS libraries, JavaScript
+dependencies, cloud services, or AI APIs are required.
+
+Reports are self-contained and can be opened locally
+without an internet connection.
+
+---
+
 ## 💬 Supported Prompts
 
 The agent currently supports natural-language requests such as
@@ -353,11 +440,19 @@ Responsibilities:
 
 **output.py**
 
-Responsibilities:
+The output layer converts structured agent results into
+user-readable formats.
 
-- Format agent results
-- Generate markdown output
-- Present reasoning traces
+Current formatters:
+
+- `format_markdown()` - Generates terminal Markdown output.
+- `format_html()` - Generates standalone HTML reports.
+
+HTML reports include embedded CSS, escaped document content,
+and expandable reasoning traces.
+
+**main.py** handles output-format selection, local HTML
+file creation, and opening reports in the default browser.
 
 ---
 
@@ -424,7 +519,7 @@ uv run pytest --cov=smart_file_agent
 - [x] Memory system
 - [x] Tool registry
 - [x] Additional text-processing tools
-- [ ] Export formats beyond Markdown
+- [x] Export formats beyond Markdown (HTML reports)
 - [ ] Word document ingestion (.docx) using Python's standard library
 - [ ] Lightweight HTTP API (Python standard library)
 

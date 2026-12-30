@@ -12,7 +12,7 @@ def test_main_runs_agent_and_prints_output(tmp_path):
     file.write_text("Python is great.")
 
     # Mock user input
-    inputs = [str(file), "summarise this"]
+    inputs = [str(file), "summarise this", "1"]
 
     with (
         patch.object(builtins, "input", side_effect=inputs),

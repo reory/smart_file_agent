@@ -30,6 +30,7 @@ Thumbs.db
 *.tmp
 *.xml
 htmlcov
+*.html
 
 # Personal notes
 notes/

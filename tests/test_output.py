@@ -1,4 +1,4 @@
-from smart_file_agent.agent.output import format_markdown
+from smart_file_agent.agent.output import format_html, format_markdown
 
 
 def test_format_markdown_outputs_expected_structure():
@@ -21,4 +21,42 @@ def test_format_markdown_outputs_expected_structure():
     assert "**Mode:** standard_summary" in md
     assert "extract_text, summarise" in md
     assert "Hello" in md
+
+
+def test_format_html_generates_report():
+    """Verify that HTML reports contain expected content."""
+
+    output = {
+        "metadata": {"name": "example.txt"},
+        "mode": "standard_summary",
+        "steps": ["extract_text", "summarise"],
+        "summary": "Summary:\n- Python is useful.",
+        "trace": [],
+    }
+
+    html = format_html(output)
+
+    assert "<!DOCTYPE html>" in html
+    assert "Smart File Agent" in html
+    assert "example.txt" in html
+    assert "standard_summary" in html
+    assert "Python is useful." in html
+    assert "🤖" in html
+
+
+def test_format_html_escapes_user_content():
+    """Ensure user-supplied HTML is escaped."""
+
+    output = {
+        "metadata": {"name": "<script>alert(1)</script>.txt"},
+        "mode": "standard_summary",
+        "steps": ["summarise"],
+        "summary": "<script>alert('hello')</script>",
+        "trace": [],
+    }
+
+    html = format_html(output)
+
+    assert "&lt;script&gt;" in html
+    assert "<script>" not in html
 
