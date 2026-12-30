@@ -5,8 +5,6 @@
 ![Repo Size](https://img.shields.io/github/repo-size/reory/smart_file_agent?cacheSeconds=60)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-
 A tiny, educational demonstration of an agentic AI pipeline built entirely in Python.
 No LLMs. No extrnal AI APIs. No cloud services.
 
